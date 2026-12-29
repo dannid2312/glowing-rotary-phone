@@ -1,7 +1,6 @@
-joblib
-numpy
-pandas
-seaborn
-matplotlib
-scikit-learn
-streamlit
+# The models in model/ were saved with scikit-learn 1.6.1 and do not load in newer versions.
+scikit-learn==1.6.1
+joblib>=1.4
+numpy>=2.0
+pandas>=2.2,<3
+streamlit>=1.50

@@ -103,7 +103,7 @@ combined_data = pd.concat([st.session_state.manual_data, df_uploaded], ignore_in
 result = inverse_df(combined_data, inverse_categorical_options)
 
 st.subheader("🗂️ Combined Data")
-st.dataframe(combined_data, use_container_width=True)
+st.dataframe(combined_data, width="stretch")
 
 if st.button("🔮 Predict"):
     if combined_data.empty:
@@ -117,4 +117,4 @@ if st.button("🔮 Predict"):
             color = 'background-color: #b3ffb3' if val == 'Graduate' else 'background-color: #ffb3b3'
             return color
         st.subheader("📊 Prediction Results")
-        st.dataframe(result.style.applymap(highlight_pred, subset=['Prediction']), use_container_width=True)
+        st.dataframe(result.style.map(highlight_pred, subset=['Prediction']), width="stretch")
